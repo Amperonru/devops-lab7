@@ -1,0 +1,17 @@
+services:
+  test-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: devopslab7_test
+    ports:
+      - "127.0.0.1:5547:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d devopslab7_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # This database is disposable. It never uses the Lab6 data volume.
+    tmpfs:
+      - /var/lib/postgresql/data
