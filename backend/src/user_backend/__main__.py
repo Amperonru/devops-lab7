@@ -6,7 +6,7 @@ from .routers import router
 
 from .db.initdb import initdb
 
-app = FastAPI(debug=False)
+app = FastAPI(title="User backend API", debug=False)
 app.include_router(router=router)
 
 if __name__ == "__main__":
